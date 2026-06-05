@@ -1,0 +1,8 @@
+    public function dano(int $danoBruto): void{
+        $danoFinal = $danoBruto - $this->defesa;
+        if ($danoFinal < 0) $danoFinal = 0;
+
+        $this->hp -= $danoFinal;
+        if ($this->hp < 0) $this->hp = 0;
+
+    }
