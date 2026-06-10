@@ -22,14 +22,32 @@ class pokemon{
 
     $golpe = $this->ataques[$indiceDoGolpe];
 
-    if ($golpe['tipo'] === 'ataque') {
+        if ($golpe['tipo'] === 'ataque') {
 
-        $danoFinal = $golpe['dano']; 
+            $danoFinal = $golpe['dano'];
 
-        $oponente->dano($danoFinal); 
+            $oponente->dano($danoFinal);
 
-        return "{$this->nome} usou {$golpe['nome']} e causou dano em {$oponente->getNome()}!";
-    }
+            if (isset($golpe['status'])) {
+
+                if ($golpe['status'] === 'queimadura') {
+                    $oponente->dano(5);
+                    echo "O Pokemon {$jogador2->getNome()} recebeu o status de queimadura!(5 de dano)";
+                }
+
+                if ($golpe['status'] === 'envenenado') {
+                    echo "O Pokemon {$jogador2->getNome()} recebeu o status de Envenenamento!(10 de dano)";
+                    $oponente->dano(10);
+                }
+
+                if ($golpe['status'] === 'paralisado') {
+                    echo "O Pokemon {$jogador2->getNome()} recebeu o status de Paralisado!(10 de dano)";
+                    $oponente->dano(10);
+                }
+            }
+
+            return "{$this->nome} usou {$golpe['nome']} e causou dano em {$oponente->getNome()}!";
+        }
 
         if ($golpe['tipo'] === 'buff') {
             $atributo = $golpe['atributo'];

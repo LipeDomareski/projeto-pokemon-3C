@@ -59,3 +59,5 @@ function escolherPokemon(array $lista, string $nomePlayer): pokemon {
 
 }
 
+
+

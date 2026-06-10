@@ -2,15 +2,12 @@
 require_once 'pokemons.php';
 require_once 'func.php';
 require_once 'pokedex.php';
-// require_once 'bot.php';
 
 
 $pokedisponiveis = pokedex::pokeObje();
 
 $jogador1 = escolherPokemon($pokedisponiveis, "JOGADOR1");
 echo "👉 Escolhido: " . $jogador1->getNome() . " !\n\n";
-
-
 
 $jogador2 = escolherPokemon($pokedisponiveis, "JOGADOR2");
 echo "👉 Escolhido: "  . $jogador2->getNome() . " !\n\n";
@@ -22,57 +19,47 @@ $turno = 1;
 
 echo "⚔️ A BATALHA COMEÇOU! ⚔️\n\n";
 
-while ($jogador1->getHp() > 0 && $jogador2->getHp() > 0) {
-    
-    if ($jogador1->getVelocidade() >= $jogador2->getVelocidade()) {
-        $atacante = $jogador1;
-        $defensor = $jogador2;
-        echo $jogador1->getNome() . " é mais rápido e começa atacando!\n";
-    }
-    elseif ($jogador1->getVelocidade() <= $jogador2->getVelocidade()) {
+if ($jogador1->getVelocidade() >= $jogador2->getVelocidade()) {
+    $atacante = $jogador1;
+    $defensor = $jogador2;
+} else {
     $atacante = $jogador2;
     $defensor = $jogador1;
-    echo $jogador2->getNome() . " é mais rápido e começa atacando!\n";
-    }
+}
 
-    echo "----------------------------------------\n";
-    echo "⚡ TURNO DO PLAYER {$turno} (" . $atacante->getNome() . ") ⚡\n";
-    echo "Sua Vida: " . $atacante->getHp() . " HP | Inimigo: " . $defensor->getHp() . " HP\n\n";
+while ($jogador1->getHp() > 0 && $jogador2->getHp() > 0) {
+    echo "\n--- TURNO DE " . strtoupper($atacante->getNome()) . " ---\n";
+    echo "{$atacante->getNome()} (HP: {$atacante->getHp()}) vs {$defensor->getNome()} (HP: {$defensor->getHp()})\n";
 
-    echo "Escolha o seu movimento:\n";
+    echo "Escolha seu movimento:\n";
     foreach ($atacante->getAtaques() as $index => $ataque) {
-        echo "[$index] " . $ataque['nome'] . " (" . $ataque['tipo'] . ")\n";
+        echo "[$index] {$ataque['nome']}\n";
     }
 
     $escolha = (int) readline("Digite o número do ataque: ");
 
-    $atacante->atacar($defensor, $escolha);
+    $resultado = $atacante->atacar($defensor, $escolha);
+    echo "\n" . $resultado . "\n";
+    echo "Dano aplicado! HP de {$defensor->getNome()} agora é: {$defensor->getHp()}\n";
 
     if ($defensor->getHp() <= 0) {
-        echo "\n💀 " . $defensor->getNome() . " desmaiou!\n";
-        echo "🏆 PLAYER {$turno} VENCEU A BATALHA!\n";
+        echo "\n🏆 " . $atacante->getNome() . " VENCEU A BATALHA!\n";
         break;
     }
 
-$mensagemDoTurno = $atacante->atacar($defensor, $escolha);
+    $temp = $atacante;
+    $atacante = $defensor;
+    $defensor = $temp;
 
-echo $mensagemDoTurno . "\n";
-
-$historicoBatalha[] = "Turno {$turno}: " . $mensagemDoTurno;
-
-    $turno = ($turno === 1) ? 2 : 1;
-    
-    echo "\nPressione ENTER para passar o turno...";
-    readline();
-    echo "\n\n";
+    readline("\nPressione ENTER para o próximo turno...");
 }
 
 echo "\n====================================\n";
 echo "📜 LOG COMPLETO DA BATALHA 📜\n";
 echo "====================================\n";
 
-foreach ($historicoBatalha as $linhaLog) {
-    echo $linhaLog . "\n";
+foreach ($historicoBatalha as $Log) {
+    echo $Log . "\n";
 }
 
 echo "====================================\n";
